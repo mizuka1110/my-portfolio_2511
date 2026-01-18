@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id         Int      @id @default(autoincrement())
+  iconUrl    String?  @db.Text     
+  myRoots    String?  // 出身
+  career     String?  @db.Text     // 職歴
+  updatedAt  DateTime @updatedAt   // 更新した日
+}
